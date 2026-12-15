@@ -751,6 +751,111 @@
     }
     :root:not([data-season]) :is(.card, .topbar) { -webkit-backdrop-filter: blur(28px) saturate(150%) brightness(.85); backdrop-filter: blur(28px) saturate(150%) brightness(.85); }
     :root:not([data-season]) body.light :is(.card, .topbar) { -webkit-backdrop-filter: blur(28px) saturate(140%); backdrop-filter: blur(28px) saturate(140%); }
+    /* ===== Display pop-up: the same frosted glass as the cards ===== */
+    .popup-layer { background: color-mix(in srgb, var(--bg, #000) 55%, transparent); -webkit-backdrop-filter: blur(10px) saturate(115%); backdrop-filter: blur(10px) saturate(115%); }
+    body.light .popup-layer { background: color-mix(in srgb, #fff 30%, transparent); }
+    .popup-card {
+      position: relative; border-radius: 30px; border: 1px solid var(--edge); background: var(--card);
+      box-shadow: var(--shine), 0 40px 110px -30px #000c, 0 0 80px -30px color-mix(in srgb, var(--ac) 45%, transparent);
+      -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost);
+    }
+    .popup-card::before { content: ""; position: absolute; inset: 0 12% auto; height: 1px; pointer-events: none;
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ac) 80%, #fff), transparent); opacity: .7; }
+    :root[data-season] .popup-card { -webkit-backdrop-filter: blur(30px) saturate(200%) brightness(1.35); backdrop-filter: blur(30px) saturate(200%) brightness(1.35); }
+    :root[data-season] body.light .popup-card { -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%); }
+    :root:not([data-season]) .popup-card { -webkit-backdrop-filter: blur(28px) saturate(150%) brightness(.85); backdrop-filter: blur(28px) saturate(150%) brightness(.85); }
+    :root:not([data-season]) body.light .popup-card { -webkit-backdrop-filter: blur(28px) saturate(140%); backdrop-filter: blur(28px) saturate(140%); }
+    .popup-head { border-bottom: 1px solid var(--line); padding: 12px 16px 12px 18px; }
+    .popup-kind { font: 800 12px var(--font-mono); letter-spacing: .12em; color: var(--ac); text-shadow: 0 0 18px color-mix(in srgb, var(--ac) 40%, transparent); }
+    .popup-nav span { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--edge); background: var(--tile, #ffffff0d); color: var(--hi); }
+    .popup-x { background: color-mix(in srgb, var(--red, #f43f5e) 14%, transparent); border-color: color-mix(in srgb, var(--red, #f43f5e) 45%, transparent); }
+    .popup-body { padding: 18px; }
+    .popup-body img, .popup-body video, .popup-body iframe { border-radius: 18px; box-shadow: 0 24px 60px -24px #000, 0 0 0 1px var(--edge); }
+    .popup-body img, .popup-body video { width: auto; max-width: 100%; justify-self: center; }
+    .popup-body iframe { background: #000; }
+    .pop-text { color: var(--hi); text-shadow: 0 0 34px color-mix(in srgb, var(--ac) 30%, transparent); letter-spacing: -.01em; }
+    body.light .pop-text { text-shadow: none; }
+    .popup-foot { border-top: 1px solid var(--line); color: var(--mu); letter-spacing: .04em; }
+
+    /* ===== ⚙ Settings menu ===== */
+    .settings-btn { border-radius: 14px; transition: border-color .3s, background .3s, box-shadow .35s, transform .5s cubic-bezier(.34,1.56,.64,1); }
+    .settings-btn svg { transition: transform .8s cubic-bezier(.34,1.56,.64,1); }
+    .settings-btn:hover svg { transform: rotate(45deg); }
+    .settings-wrap.open .settings-btn svg { transform: rotate(180deg); }
+    .settings-btn:active { transform: scale(.9); }
+    .settings-wrap.open .settings-btn { box-shadow: 0 0 0 4px color-mix(in srgb, var(--ac) 18%, transparent), 0 0 26px -4px var(--ac); }
+
+    .settings-menu.sx {
+      position: fixed; z-index: 90; display: flex; flex-direction: column; gap: 2px; width: 340px; min-width: 0; padding: 12px; top: calc(100% + 14px);
+      border-radius: 24px; border: 1px solid var(--edge);
+      /* the same frosted glass as the cards (the panel sits on the page itself while open, so it can blur it) */
+      background: radial-gradient(120% 60% at 100% 0, color-mix(in srgb, var(--ac) 12%, transparent), transparent 60%), var(--card);
+      box-shadow: var(--shine), 0 30px 70px -20px #000c, 0 0 70px -34px var(--ac);
+      -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost);
+      transform-origin: calc(100% - 22px) -14px; opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translateY(-10px) scale(.9);
+      transition: opacity .22s ease, transform .35s cubic-bezier(.4,0,.2,1), visibility 0s linear .35s;
+    }
+    .settings-menu.sx.open {
+      opacity: 1; visibility: visible; pointer-events: auto; transform: none;
+      transition: opacity .2s ease, transform .55s cubic-bezier(.34,1.56,.64,1), visibility 0s;
+    }
+    .sx > *, .sx-tiles > * { opacity: 0; transform: translateY(10px); transition: opacity .2s ease, transform .3s ease; }
+    .sx.open > *, .sx.open .sx-tiles > * {
+      opacity: 1; transform: none;
+      transition: opacity .35s ease calc(var(--i, 0) * 40ms + 80ms), transform .55s cubic-bezier(.34,1.56,.64,1) calc(var(--i, 0) * 40ms + 80ms);
+    }
+    .sx-tiles { opacity: 1 !important; transform: none !important; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 2px 0 4px; }
+
+    .sx-head { display: flex; flex-direction: column; gap: 3px; padding: 4px 8px 12px; }
+    .sx-title { font: 800 15px var(--font-main); color: var(--hi); letter-spacing: -.01em; }
+    .sx-conn { display: flex; align-items: center; gap: 7px; font: 700 10px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mu); }
+    #sxDot { width: 7px; height: 7px; border-radius: 50%; background: var(--mu); }
+    #sxDot.live { background: var(--ac); box-shadow: 0 0 0 0 var(--ac); animation: sxPing 2s ease-out infinite; }
+    #sxDot.bad { background: var(--red, #f43f5e); }
+    @keyframes sxPing { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ac) 70%, transparent); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
+    .sx-label { padding: 10px 8px 4px; font: 700 10px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mu); }
+
+    .sx .menu-item { position: relative; overflow: hidden; color: var(--tx); }
+    .sx-ic { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 9px;
+      background: color-mix(in srgb, var(--ac) 12%, transparent); color: var(--ac); border: 1px solid color-mix(in srgb, var(--ac) 25%, transparent);
+      transition: transform .45s cubic-bezier(.34,1.56,.64,1), background .25s, color .25s; }
+    .sx-ic svg { width: 16px; height: 16px; }
+
+    .sx-tile { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 12px 12px; border-radius: 16px;
+      border: 1px solid var(--edge); background: color-mix(in srgb, var(--ac) 6%, transparent);
+      transition: transform .45s cubic-bezier(.34,1.56,.64,1), border-color .25s, background .25s, box-shadow .3s; }
+    .sx-tile .sx-ic { width: 38px; height: 38px; border-radius: 12px; margin-bottom: 4px; color: #04130b; border: 0;
+      background: linear-gradient(135deg, var(--ac), color-mix(in srgb, var(--ac) 55%, #fff)); box-shadow: 0 8px 20px -8px var(--ac); }
+    .sx-tile .sx-ic svg { width: 19px; height: 19px; }
+    .sx-t { font: 800 13.5px var(--font-main); color: var(--hi); }
+    .sx-d { font: 600 11px/1.35 var(--font-main); color: var(--mu); }
+    .sx-d b { color: var(--ac); font-weight: 800; }
+    .sx-tile::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(110deg, transparent 35%, #ffffff26 50%, transparent 65%) 160% 0 / 250% 100% no-repeat; transition: background-position 0s; }
+    .sx-tile:hover, .sx-tile:focus-visible { transform: translateY(-3px); border-color: color-mix(in srgb, var(--ac) 55%, transparent);
+      background: color-mix(in srgb, var(--ac) 13%, transparent); box-shadow: 0 14px 30px -16px var(--ac); }
+    .sx-tile:hover::after { background-position: -60% 0; transition: background-position .8s ease; }
+    .sx-tile:hover .sx-ic { transform: scale(1.08) rotate(-6deg); }
+    .sx-tile:active { transform: translateY(-1px) scale(.97); }
+
+    .sx-row { gap: 12px; padding: 8px 10px; border-radius: 12px; font: 700 13px var(--font-main); transition: background .2s, color .2s, padding .3s cubic-bezier(.34,1.56,.64,1); }
+    .sx-row::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 3px; border-radius: 3px; background: var(--ac); transform: scaleY(0); transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+    .sx-row:hover, .sx-row:focus-visible { padding-left: 14px; background: color-mix(in srgb, var(--ac) 11%, transparent); color: var(--hi); }
+    .sx-row:hover::before, .sx-row:focus-visible::before { transform: scaleY(1); }
+    .sx-row:hover .sx-ic { transform: scale(1.1); background: var(--ac); color: #04130b; }
+    .sx-spin:hover .sx-ic svg { animation: sxSpin .8s cubic-bezier(.34,1.3,.64,1); }
+    @keyframes sxSpin { to { transform: rotate(360deg); } }
+    .sx-row:active { transform: scale(.98); }
+    .sx kbd { margin-left: auto; padding: 3px 7px; border-radius: 7px; border: 1px solid var(--edge); background: color-mix(in srgb, var(--tx) 6%, transparent);
+      font: 700 10px var(--font-mono); color: var(--mu); }
+    :root[data-season] .settings-menu.sx { -webkit-backdrop-filter: blur(30px) saturate(200%) brightness(1.35); backdrop-filter: blur(30px) saturate(200%) brightness(1.35); }
+    :root[data-season] body.light .settings-menu.sx { -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%); }
+    :root:not([data-season]) .settings-menu.sx { -webkit-backdrop-filter: blur(28px) saturate(150%) brightness(.85); backdrop-filter: blur(28px) saturate(150%) brightness(.85); }
+    :root:not([data-season]) body.light .settings-menu.sx { -webkit-backdrop-filter: blur(28px) saturate(140%); backdrop-filter: blur(28px) saturate(140%); }
+    body.light .settings-menu.sx { box-shadow: var(--shine), 0 30px 70px -24px #0004; }
+    body.light .sx-tile .sx-ic, body.light .sx-row:hover .sx-ic { color: #fff; }
+    @media (prefers-reduced-motion: reduce) { .settings-menu.sx, .sx > *, .sx-tiles > *, .sx-ic, .sx-tile { transition: none !important; } }
   </style>
 </head>
 <body class="intro">
@@ -835,13 +940,18 @@
           <button type="button" class="b settings-btn" id="settingsBtn" aria-haspopup="true" aria-expanded="false" aria-label="Settings" title="Settings" onclick="toggleSettingsMenu(event)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
-          <div class="settings-menu" id="settingsMenu" role="menu">
-            <button type="button" class="menu-item" role="menuitem" onclick="menuAction(openSendDialog)">📤 Send to display</button>
-            <button type="button" class="menu-item" role="menuitem" onclick="menuAction(openCtlDialog)">🖥️ On the display <small id="ctlCount">0</small></button>
-            <button type="button" class="menu-item" role="menuitem" onclick="menuAction(openGithubModal)">🔗 GitHub Sync <small>Ctrl+Shift+A</small></button>
-            <button type="button" class="menu-item" role="menuitem" onclick="menuAction(syncNowClick)">↻ Sync Now</button>
-            <button type="button" class="menu-item" role="menuitem" onclick="menuAction(toggleFullscreen)"><span id="fsMenuLabel">⛶ Fullscreen</span></button>
-            <button type="button" class="menu-item" role="menuitem" onclick="menuAction(triggerJsonImport)">📂 Load JSON backup</button>
+          <div class="settings-menu sx" id="settingsMenu" role="menu" aria-label="Settings">
+            <div class="sx-head" style="--i:0"><span class="sx-title">Workshop controls</span><span class="sx-conn"><i id="sxDot"></i><span id="sxConn">Not connected</span></span></div>
+            <div class="sx-tiles">
+              <button type="button" class="menu-item sx-tile" style="--i:1" role="menuitem" onclick="menuAction(openSendDialog)"><span class="sx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4z"/></svg></span><span class="sx-t">Send to display</span><span class="sx-d">Note, picture, video or YouTube</span></button>
+              <button type="button" class="menu-item sx-tile" style="--i:2" role="menuitem" onclick="menuAction(openCtlDialog)"><span class="sx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="sx-t">On the display</span><span class="sx-d"><b id="ctlCount">0</b> showing now</span></button>
+            </div>
+            <div class="sx-label" style="--i:3">Sync</div>
+            <button type="button" class="menu-item sx-row" style="--i:4" role="menuitem" onclick="menuAction(openGithubModal)"><span class="sx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span>GitHub Sync</span><kbd>Ctrl+Shift+A</kbd></button>
+            <button type="button" class="menu-item sx-row sx-spin" style="--i:5" role="menuitem" onclick="menuAction(syncNowClick)"><span class="sx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span><span>Sync now</span></button>
+            <div class="sx-label" style="--i:6">Screen</div>
+            <button type="button" class="menu-item sx-row" style="--i:7" role="menuitem" onclick="menuAction(toggleFullscreen)"><span class="sx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span><span id="fsMenuLabel">Fullscreen</span></button>
+            <button type="button" class="menu-item sx-row" style="--i:8" role="menuitem" onclick="menuAction(triggerJsonImport)"><span class="sx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5 12 16l2.5-2.5"/></svg></span><span>Load JSON backup</span></button>
           </div>
           <input type="file" id="jsonBackupInput" accept=".json,application/json" style="display:none" onchange="handleJsonFileUpload(event)">
         </div>
@@ -2462,7 +2572,7 @@
     window.menuAction = function (fn) { setSettingsOpen(false); fn(); };
     document.addEventListener("click", e => {
       const w = document.getElementById("settingsWrap");
-      if (w && w.classList.contains("open") && !w.contains(e.target)) setSettingsOpen(false);
+      if (w && w.classList.contains("open") && !w.contains(e.target) && !document.getElementById("settingsMenu").contains(e.target)) setSettingsOpen(false);
     });
 
     window.toggleFullscreen = function () {
@@ -2489,7 +2599,7 @@
     function refreshFullscreenUi() {
       const on = !!document.fullscreenElement;
       const lbl = document.getElementById("fsMenuLabel");
-      if (lbl) lbl.textContent = on ? "⛶ Exit fullscreen" : "⛶ Fullscreen";
+      if (lbl) lbl.textContent = on ? "Exit fullscreen" : "Fullscreen";
     }
     document.addEventListener("fullscreenchange", refreshFullscreenUi);
     // (remote-control version: no automatic fullscreen - use ⚙ → Fullscreen if you want it)
@@ -3444,6 +3554,46 @@
         setSendMsg(e.message || "Something went wrong.", "bad");
       } finally { btn.disabled = false; }
     };
+
+    // ----- ⚙ menu: live connection line, and arrow keys to move through the items -----
+    (function settingsMenuExtras() {
+      const wrap = document.getElementById("settingsWrap"), menu = document.getElementById("settingsMenu");
+      const dot = document.getElementById("sxDot"), conn = document.getElementById("sxConn");
+      const refresh = () => {
+        const st = (document.getElementById("ghStatusText") || {}).textContent || "";
+        const ago = (document.getElementById("liveAgo") || {}).textContent || "";
+        const live = /LIVE/i.test(st);
+        conn.textContent = (st || "Not connected") + (live && ago ? " · " + ago : "");
+        dot.className = live ? "live" : (/ERROR|FAIL|OFFLINE/i.test(st) ? "bad" : "");
+      };
+      // The panel lives on the page itself (not inside the glass top bar), so its frosted glass blurs the board
+      // behind it like every other card. It follows the gear: placed under it each time it opens.
+      document.body.appendChild(menu);
+      const place = () => {
+        const r = document.getElementById("settingsBtn").getBoundingClientRect();
+        menu.style.top = Math.round(r.bottom + 14) + "px";
+        menu.style.right = Math.max(10, Math.round(innerWidth - r.right)) + "px";
+        menu.style.transformOrigin = "calc(100% - " + Math.round(r.width / 2) + "px) -14px";
+      };
+      new MutationObserver(() => {
+        const open = wrap.classList.contains("open");
+        if (open) { place(); refresh(); }
+        menu.classList.toggle("open", open);
+      }).observe(wrap, { attributes: true, attributeFilter: ["class"] });
+      addEventListener("resize", () => { if (wrap.classList.contains("open")) place(); });
+      setInterval(() => { if (wrap.classList.contains("open")) refresh(); }, 1000);
+      refresh();
+      menu.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+        const items = [...menu.querySelectorAll(".menu-item")];
+        const i = items.indexOf(document.activeElement);
+        const n = e.key === "ArrowDown" ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
+        items[n].focus(); e.preventDefault();
+      });
+      document.getElementById("settingsBtn").addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") { e.preventDefault(); if (!wrap.classList.contains("open")) window.toggleSettingsMenu(); setTimeout(() => menu.querySelector(".menu-item").focus(), 60); }
+      });
+    })();
 
     // Boot: show saved data straight away, then start reading from GitHub if linked
     renderDashboard();
